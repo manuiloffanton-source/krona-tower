@@ -105,14 +105,14 @@ export interface DraftSceneMaterialsConfig {
 
 export const DRAFT_SCENE_MATERIALS: DraftSceneMaterialsConfig = {
   atmosphere: {
-    skyTop: '#162038',
-    skyMid: '#3a4666',
-    skyHorizon: '#e5a373',
-    fogColor: '#8d7a82',
-    fogDensity: 0.0052,
-    sunColor: '#ffbe82',
-    sunIntensity: 2.35,
-    interiorWarmLight: '#ffcf96',
+    skyTop: '#243559',
+    skyMid: '#687391',
+    skyHorizon: '#f1b988',
+    fogColor: '#9c8c96',
+    fogDensity: 0.0044,
+    sunColor: '#ffc68c',
+    sunIntensity: 2.55,
+    interiorWarmLight: '#ffd29a',
   },
   facadeStone: {
     color: '#dfd5c6',

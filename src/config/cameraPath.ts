@@ -26,86 +26,86 @@ export interface CameraKeyframe {
 }
 
 export const CAMERA_KEYFRAMES: CameraKeyframe[] = [
-  // 0%: общий план с уровня улицы
+  // 0%: общий план с уровня улицы (башня и корона полностью читаются в кадре)
   {
     t: 0.0,
-    position: [0.0, 3.6, 66.0],
-    lookAt: [0.0, 22.0, 4.0],
-    fovDesktop: 44,
-    fovMobile: 62,
-    mobileZOffset: 10.0,
+    position: [0.0, 4.2, 82.0],
+    lookAt: [0.0, 32.0, 4.0],
+    fovDesktop: 48,
+    fovMobile: 66,
+    mobileZOffset: 14.0,
   },
   // 12.5%: подъём вверх, раскрытие силуэта башни на фоне вечернего неба
   {
     t: 0.125,
-    position: [1.8, 15.5, 55.5],
-    lookAt: [0.0, 29.0, 4.0],
-    fovDesktop: 44,
-    fovMobile: 62,
-    mobileZOffset: 8.5,
+    position: [2.0, 17.0, 64.0],
+    lookAt: [0.0, 33.5, 4.0],
+    fovDesktop: 46,
+    fovMobile: 64,
+    mobileZOffset: 10.5,
   },
   // 25%: башня полностью раскрыта, начало сближения с фасадом
   {
     t: 0.25,
-    position: [2.6, 25.2, 43.0],
-    lookAt: [0.0, 28.6, 2.5],
-    fovDesktop: 43,
-    fovMobile: 60,
-    mobileZOffset: 6.5,
+    position: [2.6, 26.2, 44.5],
+    lookAt: [0.0, 29.2, 2.5],
+    fovDesktop: 44,
+    fovMobile: 62,
+    mobileZOffset: 7.5,
   },
   // 37.5%: приближение к каменному фасаду, фокус на тёплой лоджии
   {
     t: 0.375,
-    position: [1.2, 27.7, 26.5],
+    position: [1.2, 27.8, 26.5],
     lookAt: [0.0, 28.4, 0.0],
-    fovDesktop: 42,
-    fovMobile: 58,
-    mobileZOffset: 3.5,
+    fovDesktop: 43,
+    fovMobile: 60,
+    mobileZOffset: 4.2,
   },
   // 50%: чёткое наведение прямо на проём лоджии (перед входом)
   {
     t: 0.5,
-    position: [0.2, 28.25, 12.8],
+    position: [0.2, 28.25, 13.0],
     lookAt: [0.0, 28.2, -5.0],
-    fovDesktop: 44,
-    fovMobile: 60,
-    mobileZOffset: 1.4,
+    fovDesktop: 45,
+    fovMobile: 64,
+    mobileZOffset: 2.8,
   },
   // 62.5%: проход прямо сквозь проём лоджии (пилоны и ограждение проходят по краям кадра)
   {
     t: 0.625,
     position: [0.0, 28.15, 4.8],
     lookAt: [0.0, 28.05, -8.5],
-    fovDesktop: 48,
-    fovMobile: 64,
-    mobileZOffset: 0.4,
+    fovDesktop: 50,
+    fovMobile: 70,
+    mobileZOffset: 3.4,
   },
   // 75%: выход из лоджии через открытый стеклянный портал внутрь квартиры
   {
     t: 0.75,
-    position: [-0.12, 28.0, 0.2],
+    position: [-0.12, 28.0, 0.4],
     lookAt: [0.0, 27.95, -11.0],
-    fovDesktop: 50,
-    fovMobile: 66,
-    mobileZOffset: 0.0,
+    fovDesktop: 53,
+    fovMobile: 74,
+    mobileZOffset: 2.8,
   },
   // 87.5%: движение вглубь гостиной, раскрытие мебели, кухни и панорамного окна
   {
     t: 0.875,
-    position: [-0.35, 27.9, -2.2],
-    lookAt: [0.15, 27.85, -12.0],
-    fovDesktop: 52,
-    fovMobile: 68,
-    mobileZOffset: 0.8,
+    position: [-0.3, 27.92, -1.6],
+    lookAt: [0.1, 27.85, -12.0],
+    fovDesktop: 55,
+    fovMobile: 76,
+    mobileZOffset: 3.3,
   },
   // 100%: финальная видовая точка в интерьере перед плавным переходом к следующему блоку
   {
     t: 1.0,
-    position: [-0.55, 27.82, -3.7],
-    lookAt: [0.28, 27.8, -12.5],
-    fovDesktop: 53,
-    fovMobile: 69,
-    mobileZOffset: 1.2,
+    position: [-0.45, 27.85, -2.8],
+    lookAt: [0.2, 27.8, -12.5],
+    fovDesktop: 57,
+    fovMobile: 78,
+    mobileZOffset: 3.6,
   },
 ];
 
