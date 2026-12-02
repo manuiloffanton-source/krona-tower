@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>КРОНА — Жилая башня · Прототип первого экрана</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a href="#top" class="brand-mark" aria-label="КРОНА — в начало">
+          <span class="brand-mark__name">КРОНА</span>
+          <span class="brand-mark__sub">ЖИЛАЯ БАШНЯ</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Этапы пролёта">
+          <button type="button" class="site-nav__link" data-jump="0.08">Улица</button>
+          <button type="button" class="site-nav__link" data-jump="0.38">Фасад</button>
+          <button type="button" class="site-nav__link" data-jump="0.63">Лоджия</button>
+          <button type="button" class="site-nav__link" data-jump="0.92">Интерьер</button>
+        </nav>
+
+        <a href="#architecture" class="header-cta">О проекте</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!--
+        ПЕРВЫЙ ЭКРАН: закреплённая сцена (position: sticky).
+        Высота трека задаёт длину скролл-пролёта без перехвата прокрутки и скачков при выходе.
+      -->
+      <section class="hero-track" id="heroTrack" aria-label="Пролёт камеры в жилую башню КРОНА">
+        <div class="hero-stage" id="heroStage">
+          <!-- Холст 3D-сцены или финальной покадровой секвенции -->
+          <canvas class="hero-canvas" id="heroCanvas"></canvas>
+          <!-- Резервный слой для режима video-scrub (активен только при SCENE_SOURCE_MODE = 'video-scrub') -->
+          <video
+            class="hero-video"
+            id="heroVideo"
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+
+          <!-- Атмосферная виньетка для читаемости типографики -->
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <!-- Стартовый полноширинный заголовок (0–11%), вдохновлён ритмом открытия референса -->
+          <div class="hero-opening" id="heroOpening">
+            <div class="hero-opening__wordmark-row">
+              <h1 class="hero-opening__wordmark">КРОНА</h1>
+              <div class="hero-opening__meta">
+                <p class="hero-opening__lead">
+                  Жилая башня с глубокими каменными лоджиями, обращёнными к горизонту города.
+                </p>
+                <div class="hero-opening__hint">
+                  <span class="hero-opening__hint-line"></span>
+                  <span>Прокрутите вниз, чтобы войти внутрь</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Контейнер сменяемых заголовков по точкам скролла (см. src/config/textCuePoints.ts) -->
+          <div class="hero-cues" id="heroCues" aria-live="polite"></div>
+
+          <!-- Индикатор прогресса и текущей фазы пролёта -->
+          <div class="hero-hud" id="heroHud">
+            <div class="hero-hud__segments" id="heroSegments" role="group" aria-label="Фазы пролёта камеры">
+              <button type="button" class="hero-hud__seg" data-phase="0" data-jump="0.06">
+                <span class="hero-hud__seg-bar"><span class="hero-hud__seg-fill"></span></span>
+                <span class="hero-hud__seg-label">01 Улица</span>
+              </button>
+              <button type="button" class="hero-hud__seg" data-phase="1" data-jump="0.36">
+                <span class="hero-hud__seg-bar"><span class="hero-hud__seg-fill"></span></span>
+                <span class="hero-hud__seg-label">02 Фасад</span>
+              </button>
+              <button type="button" class="hero-hud__seg" data-phase="2" data-jump="0.62">
+                <span class="hero-hud__seg-bar"><span class="hero-hud__seg-fill"></span></span>
+                <span class="hero-hud__seg-label">03 Лоджия</span>
+              </button>
+              <button type="button" class="hero-hud__seg" data-phase="3" data-jump="0.95">
+                <span class="hero-hud__seg-bar"><span class="hero-hud__seg-fill"></span></span>
+                <span class="hero-hud__seg-label">04 Интерьер</span>
+              </button>
+            </div>
+
+            <div class="hero-hud__readout">
+              <span class="hero-hud__mode" id="heroModeBadge">DRAFT 3D</span>
+              <span class="hero-hud__percent" id="heroPercent">00%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        СЛЕДУЮЩИЙ БЛОК ДЛЯ ПРОВЕРКИ ПЛАВНОГО ПЕРЕХОДА БЕЗ СКАЧКА.
+        Начинается в обычном потоке документа сразу после 100% прокрутки сцены.
+      -->
+      <section class="editorial-section" id="architecture" aria-labelledby="architectureTitle">
+        <div class="editorial-section__inner">
+          <div class="editorial-section__kicker">
+            <span class="kicker-index">01</span>
+            <span>АРХИТЕКТУРА И ПРОСТРАНСТВО</span>
+          </div>
+
+          <h2 class="editorial-section__statement" id="architectureTitle">
+            КРОНА — жилая башня на 34 этажа с тёплым фасадом из светлого травертина и бронзы.
+            В толще камня вырезаны глубокие лоджии: у каждой резиденции появляется собственная
+            защищённая терраса над городом, плавно переходящая в тишину жилого интерьера.
+          </h2>
+
+          <div class="editorial-section__grid">
+            <article class="spec-card">
+              <span class="spec-card__num">34</span>
+              <h3 class="spec-card__title">Этажа вертикального ритма</h3>
+              <p class="spec-card__desc">
+                Ступенчатый силуэт с вытянутыми каменными пилонами раскрывает башню с уровня
+                бульвара и защищает панорамное остекление от бокового ветра.
+              </p>
+            </article>
+
+            <article class="spec-card">
+              <span class="spec-card__num">4,8 м</span>
+              <h3 class="spec-card__title">Глубина приватной лоджии</h3>
+              <p class="spec-card__desc">
+                Полноценная «комната под открытым небом» с кедровым потолком, прозрачным
+                ограждением и раздвижным порталом в гостиную.
+              </p>
+            </article>
+
+            <article class="spec-card">
+              <span class="spec-card__num">270°</span>
+              <h3 class="spec-card__title">Панорама вечернего города</h3>
+              <p class="spec-card__desc">
+                Стеклянные пролёты от пола до потолка и тёплая отделка из рифлёного дуба
+                создают контраст между камерным домом и масштабом мегаполиса.
+              </p>
+            </article>
+          </div>
+
+          <div class="editorial-section__footer">
+            <p class="editorial-section__note">
+              Конец тестового блока перехода. Прокрутите вверх, чтобы проверить обратный пролёт камеры
+              из интерьера через лоджию обратно к улице.
+            </p>
+            <button type="button" class="back-to-top" id="backToTopBtn">
+              Вернуться к началу пролёта ↑
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
