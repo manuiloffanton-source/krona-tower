@@ -42,7 +42,7 @@ export interface FrameSequenceConfig {
 }
 
 export const FINAL_FRAME_SEQUENCE: FrameSequenceConfig = {
-  baseUrl: '/frames',
+  baseUrl: './frames',
   filePrefix: 'frame_',
   extension: 'webp',
   frameCount: 240,
@@ -56,7 +56,7 @@ export interface VideoScrubConfig {
 }
 
 export const FINAL_VIDEO_ASSET: VideoScrubConfig = {
-  url: '/media/flythrough.mp4',
+  url: './media/flythrough.mp4',
 };
 
 export interface SurfaceMaterialSpec {
